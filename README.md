@@ -32,6 +32,8 @@ Dashboard includes:
 - Daily returns and volatility behavior
 - A visual layer to explore short-term movement and momentum
 
+Going to rebuild this dashboard after I finish my current YelpBI dashboards.
+
 ---
 
 ## What makes this useful
