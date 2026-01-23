@@ -1,96 +1,112 @@
-## CryptoMarketTracker
+# CryptoMarketTracker
 
-Crypto dashboards usually answer one question:
-"What is the price doing?"
+## Risk-Adjusted Performance Analysis for Crypto Assets
 
-This project answers a better set of questions:
+Most crypto dashboards answer one question:  
+**“What is the price doing?”**
 
-- Is the asset recovering or still far from its previous peak
+CryptoMarketTracker answers a better set of questions:
 
-- Is the return worth the volatility and risk
+- Is the asset recovering or still far from its previous peak?
+- Is the return worth the volatility and risk?
+- What is the worst historical loss an investor could have experienced?
+- Is the current market environment calm or unstable?
 
-- What is the worst historical loss someone could have experienced
+This project pulls historical crypto price data, stores it in a SQLite database for structured querying, computes performance and risk KPIs in Python, and visualizes insights through an interactive Tableau dashboard.
 
-- Is the current market calm or unstable
+The goal is not to visualize price movement.  
+The goal is to **measure performance**.
 
-CryptoMarketTracker pulls historical price data, stores it in a SQLite database for structured querying, computes performance and risk KPIs in Python, and visualizes insights in an interactive Tableau dashboard.
+---
 
-The goal is not to visualize price movement.
-The goal is to measure performance.
+## Table of Contents
+- [Live Dashboard](#live-dashboard)
+- [Overview](#overview)
+- [What Makes This Useful](#what-makes-this-useful)
+- [Performance KPIs](#performance-kpis-investment-focused)
+- [Market Behavior KPIs](#market-behavior-kpis-analytics-focused)
+- [Pipeline Overview](#pipeline-overview)
+- [Repository Structure](#repository-structure)
+- [Tech Stack](#tech-stack)
+- [KPIs and Metrics Calculated](#kpis-and-metrics-calculated)
+- [How to Run](#how-to-run)
+- [Insights Observed](#insights-observed)
+- [Summary](#summary)
 
 ---
 
 ## Live Dashboard
 
-Tableau Public:  
+**Tableau Public**  
 https://public.tableau.com/app/profile/nathan.ho2158/viz/CryptoMarketTrackerBTCETH/Dashboard1
 
-Dashboard includes:
+The dashboard includes:
 
-- Interactive selection between assets (BTC and ETH)
-- Price trend with moving average overlays
+- Interactive asset selection (BTC and ETH)
+- Price trends with moving average overlays
 - Daily returns and volatility behavior
-- A visual layer to explore short-term movement and momentum
+- Visual exploration of short-term momentum
 
-Going to rebuild this dashboard after I finish my current YelpBI dashboards.
-
----
-
-## What makes this useful
-
-Most crypto analysis stops at price.
-This project quantifies risk-adjusted performance.
-
-# Performance KPIs (investment focused)
-
-- Percent from All Time High
-Shows how far the asset still needs to recover
-
-- Sharpe Ratio (annualized)
-Measures return relative to volatility and risk
-
-- Maximum Drawdown
-The worst historical loss from peak to bottom
-
-- Win Rate (overall + rolling 90 days)
-How often the asset closes positive
-
-# Market Behavior KPIs (analytics focused)
-
-- 30-day correlation vs Bitcoin
-Detects whether the asset behaves independently or just follows BTC
-
-- Volatility Regime Classification
-Labels the environment as Low / Medium / High volatility
-
-# These metrics allow you to answer:
-
-- Are we recovering or sinking
-
-- Is this asset moving on its own or in Bitcoin's shadow
-
-- Are we in a stable or unstable environment
-
-This turns crypto from speculation into risk-aware decision making.
+The dashboard will be rebuilt after completion of the current dashboards.
 
 ---
 
-Pipeline Overview
+## Overview
 
-1. Raw historical price data is pulled or imported into data/raw/
+CryptoMarketTracker is an analytics-driven crypto project focused on **risk-adjusted performance**, not speculative price movement.
 
-2. LoadToSQLite.py loads all CSV files into a SQLite database and enforces structure
+Rather than stopping at charts, the project quantifies downside risk, volatility regimes, drawdowns, and recovery dynamics to provide a more complete view of how crypto assets behave across market conditions.
 
-3. SQL.ipynb builds a daily_summary table with OHLC data, volume, and daily returns
+The pipeline is fully reproducible and designed to support both exploratory analysis and structured KPI reporting.
 
-4. BtcKPI.ipynb calculates performance and risk KPIs
+---
 
-5. ExportExcel.py exports cleaned tables for Tableau and external analysis
+## What Makes This Useful
 
-6. Tableau consumes the final exports for interactive exploration
+Most crypto analysis stops at price.  
+This project focuses on **performance in context**.
 
-No manual transformations.
-No spreadsheet cleanup.
+By measuring drawdowns, volatility, and return efficiency, CryptoMarketTracker allows users to evaluate whether gains are worth the associated risk rather than reacting to price movement alone.
+
+---
+
+## Performance KPIs (Investment Focused)
+
+- **Percent From All-Time High**  
+  Measures how far the asset still needs to recover from prior peaks
+
+- **Sharpe Ratio (Annualized)**  
+  Evaluates return relative to volatility and risk
+
+- **Maximum Drawdown**  
+  Captures the worst historical loss from peak to trough
+
+- **Win Rate (Overall and Rolling 90 Days)**  
+  Measures how often the asset closes positive
+
+---
+
+## Market Behavior KPIs (Analytics Focused)
+
+- **30-Day Correlation vs Bitcoin**  
+  Detects whether an asset behaves independently or simply tracks BTC
+
+- **Volatility Regime Classification**  
+  Labels market environments as Low, Medium, or High volatility
+
+---
+
+## Pipeline Overview
+
+1. Raw historical price data is pulled or imported into `data/raw/`
+2. `LoadToSQLite.py` loads all CSV files into a SQLite database and enforces schema
+3. `SQL.ipynb` builds a daily summary table with OHLC data, volume, and returns
+4. `BtcKPI.ipynb` calculates performance and risk KPIs
+5. `ExportExcel.py` exports clean KPI tables for Tableau and external analysis
+6. Tableau consumes final exports for interactive visualization
+
+No manual transformations.  
+No spreadsheet cleanup.  
 Fully reproducible.
 
 ---
